@@ -1,0 +1,49 @@
+@use 'tokens' as *;
+.page-heading { @include flex(16px); justify-content:space-between; flex-wrap:wrap; margin-bottom:28px }
+.actions { @include flex(10px) }
+
+.list,.empty { background:white; box-shadow:$shadow; border-radius:14px; border:1px solid $line }
+.empty { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  min-height:clamp(350px,52vh,520px); padding:40px 20px;
+  p { margin:6px 0 22px; color:$muted; font-size:15px }
+  > svg { color:$blue; margin-bottom:16px }
+}
+.paper { width:132px; height:100px; border-radius:50%; background:#eff5ff; position:relative;
+  margin:0 0 24px; color:#7ba6f8;
+  &::before { content:''; position:absolute; background:#d6e6ff; width:61px; height:76px;
+    border:1px solid #a4c4fb; transform:rotate(-14deg); left:23px; top:10px; border-radius:7px }
+  >svg { position:relative; transform:translate(5px,-2px) rotate(8deg) }
+  span { display:grid; place-items:center; position:absolute; bottom:2px; right:11px; width:38px; height:38px;
+    border-radius:50%; color:white; background:$blue; border:3px solid white }
+}
+.columns,.row { display:grid; grid-template-columns:minmax(0,1fr) 25% 21%; gap:12px; padding:0 24px;
+  align-items:center; color:$muted;
+  >span { @include flex }
+}
+.columns { font-size:13px; font-weight:600; min-height:48px; background:#fbfcfe; border-radius:14px 14px 0 0 }
+.row { min-height:72px; border-top:1px solid $line; padding-block:16px;
+  &:last-child { border-radius:0 0 14px 14px }
+  &:hover { background:#f5f9ff }
+  .filename { gap:12px; font-size:15px; color:$ink; font-weight:600; overflow-wrap:anywhere; min-width:0 }
+  .filename svg { color:$blue }
+  .avatar { width:26px; height:26px; font-size:10px }
+}
+.back { @include flex; width:fit-content; color:$blue; margin-bottom:20px }
+@media(max-width:700px) {
+  .page-heading { margin-bottom:20px; display:block }
+  .actions { margin-top:18px; gap:8px; flex-direction:row-reverse; justify-content:flex-end }
+  .actions button { padding:0 12px; font-size:13px; gap:6px; min-height:42px }
+
+  .columns { display:none }
+  .row { padding:16px; grid-template-columns:1fr auto; gap:10px; font-size:12px;
+    &:first-of-type { border:0; border-radius:14px 14px 0 0 }
+    .filename { grid-column:1/-1 }
+    .owner { gap:6px }
+  }
+  .empty p { font-size:14px }
+}
+
+@media(max-width:390px) {
+  .actions button { padding-inline:9px; gap:5px }
+
+}

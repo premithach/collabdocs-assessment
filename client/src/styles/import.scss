@@ -1,0 +1,43 @@
+@use 'tokens' as *;
+
+.import-dialog {
+  color:$ink; background:white; width:min(492px,calc(100% - 24px)); max-width:none;
+  max-height:calc(100dvh - 32px); padding:26px; border:0; border-radius:18px;
+  box-shadow:0 16px 64px #12234530; overscroll-behavior:contain;
+  &::backdrop { background:rgba(22,34,55,.38) }
+  .import-heading { @include flex; justify-content:space-between; margin-bottom:4px }
+  p { color:$muted }
+  button[aria-label] {
+    display:grid; place-items:center; color:$muted; width:34px; height:34px; flex:none;
+    border-radius:$radius; &:hover { background:#e6ecf7 }
+  }
+  .file-zone {
+    @include flex(14px); flex-direction:column; justify-content:center;
+    min-height:210px; padding:20px; background:#f6f9ff; border:1.5px dashed #99b4e8;
+    border-radius:13px; margin:22px 0 12px;
+    &.dragging { background:$active; border-color:$blue }
+    >strong { font-size:16px }
+    .upload-symbol { display:grid; place-items:center; border-radius:14px; background:#e3edff;
+      color:$blue; width:52px; height:52px }
+  }
+  .file-info {
+    @include flex(12px); width:100%; background:white; border:1px solid $line;
+    padding:14px; border-radius:$radius; box-shadow:$shadow;
+    >svg { color:$blue }
+    div { min-width:0; flex:1; overflow-wrap:anywhere }
+    p { font-size:13px; margin-top:3px }
+  }
+  #file-rules { text-align:center; font-size:13px }
+  [role=alert], [role=status]:not(:empty) {
+    @include flex; margin-top:16px; padding:10px 12px; color:#116747; background:#ecfaf4;
+    border-radius:$radius; font-size:13px;
+  }
+  [role=alert] { background:#fff4f2; color:#a03226 }
+  footer { @include flex(10px); justify-content:flex-end; margin-top:24px; border-top:1px solid $line; padding-top:20px }
+  @media(max-width:480px) {
+    padding:18px;
+    .file-zone { padding:14px }
+    .file-info { padding:10px; gap:7px }
+    footer button { padding:0 11px; font-size:13px }
+  }
+}

@@ -1,0 +1,10 @@
+$blue: #225ee4;
+$ink: #182338;
+$muted: #5e6b80;
+$line: #e1e6ee;
+$wash: #f7f9fc;
+$active: #e8f0ff;
+$radius: 9px;
+$unit: 8px;
+$shadow: 0 2px 4px #102a4a08;
+@mixin flex($gap: $unit) { display:flex; align-items:center; gap:$gap; }

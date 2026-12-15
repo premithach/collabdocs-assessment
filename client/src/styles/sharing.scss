@@ -1,0 +1,55 @@
+@use 'tokens' as *;
+
+.share-dialog {
+  width:min(516px,calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 32px);
+  padding:26px; border:0; border-radius:18px; color:$ink; box-shadow:0 16px 64px #12234530;
+  overscroll-behavior:contain;
+  &::backdrop { background:rgba(22,34,55,.38) }
+  .sharing-heading {
+    @include flex(13px); margin-bottom:24px;
+    > span { display:grid; place-items:center; flex:none; background:$active; color:$blue; width:44px; height:44px; border-radius:12px }
+    > div { min-width:0 }
+    p { color:$muted; font-size:13px; max-height:60px; overflow:auto }
+    button { display:grid; place-items:center; margin-left:auto; width:34px; height:34px; flex:none; color:$muted; border-radius:$radius }
+    button:hover { background:$wash }
+  }
+  h3,label { display:block; font-size:14px; margin:0 0 8px; font-weight:600 }
+  form > div { @include flex(10px) }
+  select { min-width:0; width:100%; font:inherit; color:$ink; height:41px; padding:0 10px;
+    background:white; border:1px solid #bdc8d9; border-radius:$radius; text-overflow:ellipsis }
+  section { margin:24px 0 16px }
+  .access-list { margin:0; list-style:none; padding:0;
+    li { @include flex(11px); padding:10px 0 }
+    li + li { border-top:1px solid $line }
+    strong { font-weight:600 }
+    small { display:block; font-size:12px; color:$muted; overflow-wrap:anywhere }
+    .access-role { flex:none; margin-left:auto; text-align:right; color:$muted; font-size:13px }
+    button { display:block; color:#b03632; font-size:12px; font-weight:600; padding:3px 0 }
+    button:hover { text-decoration:underline }
+  }
+  .everyone,.private-note { color:$muted; font-size:13px }
+  .everyone { padding:10px 14px; border-radius:$radius; background:$wash }
+  .confirm-access { background:#fff6f4; padding:16px; border-radius:$radius;
+    p { margin:4px 0 14px; font-size:13px }
+    div { @include flex; justify-content:flex-end; flex-wrap:wrap }
+    .primary { background:#b33632 }
+  }
+  .share-notice:not(:empty) { @include flex; font-size:13px; background:#ecfaf4; color:#116747; padding:10px; border-radius:$radius }
+  footer { @include flex(10px); border-top:1px solid $line; padding-top:18px; margin-top:22px; font-size:13px;
+    svg,p { color:$muted }
+    p { font-size:12px }
+    button { margin-left:auto }
+  }
+  @media(max-width:490px) {
+    padding:18px;
+    .sharing-heading { gap:8px; margin-bottom:18px }
+    .sharing-heading > span { display:none }
+    h2 { font-size:19px }
+    select { font-size:16px; padding:0 4px }
+    .primary,.outline { padding:0 12px }
+    .access-list li { gap:7px; font-size:13px }
+    .avatar { width:29px; height:29px; font-size:11px }
+    .access-role button { min-height:32px }
+    .failure { padding:10px }
+  }
+}

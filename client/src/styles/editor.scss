@@ -1,0 +1,106 @@
+@use 'tokens' as *;
+
+main.editor-page { max-width:none; padding:0 0 50px; min-height:100dvh; background:#f1f4f9 }
+.editor-loading { max-width:900px; margin:auto; padding:32px 16px }
+.editor-top {
+  position:sticky; top:0; z-index:4; box-shadow:$shadow; background:white;
+  header { gap:12px; padding:0 24px; height:80px }
+  .switcher { margin-left:6px; border-left:1px solid $line; padding-left:12px }
+  .identity { display:none }
+  .editor-back { display:grid; place-items:center; height:36px; width:36px; border-radius:$radius; color:$muted }
+  .editor-back:hover { background:$wash }
+  .document-icon { color:$blue }
+
+  .save-status { @include flex(6px); margin-right:8px; color:$muted; font-size:13px;
+    &[data-status='All changes saved'] svg { color:#128160 }
+    &[data-status^='Access'], &[data-status='Save failed'], &[data-status='Version conflict'] { color:#b23b21 }
+  }
+  .failure { margin:0 auto; padding:8px 16px }
+  .conflict,#title-error { color:#834400; background:#fff5df; text-align:center; padding:10px 16px }
+}
+.document-title {
+  flex:1; min-width:0;
+  input { display:block; width:100%; max-width:540px; color:$ink; background:white; font:600 18px/1.3 'Segoe UI',sans-serif;
+    padding:3px 6px; border:1px solid transparent; border-radius:6px; text-overflow:ellipsis;
+    &:not(:read-only):hover { border-color:#bac8dc }
+    &[aria-invalid=true] { border-color:#c04f27 }
+  }
+  small { display:block; margin-left:7px; font-size:12px; color:$muted; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+}
+.format-bar {
+  @include flex(0); justify-content:center; border-bottom:1px solid $line; padding:8px;
+  > div { @include flex(3px); padding:0 12px; position:relative }
+  > div + div::before { content:''; position:absolute; left:0; width:1px; height:20px; background:$line }
+  button { display:grid; place-items:center; position:relative; width:35px; height:34px; border-radius:6px; color:#40516b;
+    &:hover:enabled { background:$wash }
+    &[aria-pressed=true] { background:$active; color:$blue }
+    &:disabled { opacity:.35 }
+    span { position:absolute; top:calc(100% + 6px); z-index:2; display:none; padding:5px 9px;
+      font-size:12px; white-space:nowrap; color:white; background:$ink; border-radius:6px }
+    &:hover span, &:focus-visible span { display:block }
+  }
+}
+.canvas {
+  width:min(840px,calc(100% - 48px)); margin:32px auto 0; background:white; border:1px solid #dde3ec;
+  border-radius:5px; box-shadow:0 3px 12px #25365108;
+  .tiptap {
+    min-height:1056px; padding:76px 88px; font:16px/1.7 'Segoe UI',sans-serif;
+    overflow-wrap:anywhere; scroll-margin-top:200px; caret-color:$blue;
+    &:focus { outline:none }
+    &:focus-visible { box-shadow:inset 0 0 0 1px #97b9fa }
+    p { margin:0 0 .7em }
+    h1,h2,h3,h4,h5,h6 { margin:1.15em 0 .42em; line-height:1.28; letter-spacing:-.025em }
+    h1 { font-size:32px } h2 { font-size:24px } h3 { font-size:19px }
+    > :first-child { margin-top:0 }
+    ul,ol { padding-left:1.6em; margin:.35em 0 1em }
+    li p { margin:.15em 0 }
+    li::marker { color:#416096 }
+    .is-editor-empty:first-child::before { content:attr(data-placeholder); float:left; height:0; color:#758298; pointer-events:none }
+  }
+}
+@media(max-width:800px) {
+  .editor-top {
+    header { padding:10px 12px; gap:6px; height:auto; display:grid; grid-template-columns:auto 1fr auto auto }
+    .document-icon { display:none }
+    .switcher { grid-area:1/4; border:0; margin:0; padding:0 }
+    .switcher > button { padding:0; gap:2px }
+    .document-title { grid-area:1/2/2/4 }
+    .save-status { grid-area:2/1/3/3; margin:0; font-size:12px; padding-left:6px }
+    .share, .save-button { grid-row:2 }
+    .save-button { grid-column:4 }
+    .primary,.outline { padding:0 10px; min-height:35px; gap:5px; font-size:13px }
+  }
+  .canvas .tiptap { padding:48px }
+}
+@media(max-width:530px) {
+  .format-bar {
+    display:grid; grid-template-columns:repeat(2,auto); row-gap:4px;
+    >div { padding:0 9px; justify-content:center }
+    >div:nth-child(3)::before { display:none }
+    button { width:36px; height:33px }
+    >div:last-child button span { right:0 }
+  }
+  .editor-top header { padding:8px; gap:5px }
+  .editor-top .save-status { font-size:11px; padding:0 }
+  .document-title input { font-size:16px }
+  .canvas { width:100%; margin:12px auto 0; border:0; border-radius:0;
+    .tiptap { min-height:75dvh; padding:30px 22px; font-size:16px; scroll-margin-top:240px }
+    .tiptap h1 { font-size:27px }
+  }
+}
+
+
+
+.editor-top .conflict {
+  max-height:32dvh; overflow:auto;
+  div { @include flex; justify-content:center; flex-wrap:wrap; margin-top:6px }
+  button { background:white; border:1px solid #dec496; padding:6px 10px; border-radius:7px; font-weight:600; font-size:13px }
+  button:hover { border-color:currentColor }
+}
+.editor-top .save-status { max-width:220px; line-height:1.25 }
+@media(max-width:530px) {
+  .editor-top .conflict { font-size:12px; padding:6px }
+  .editor-top .conflict div { gap:4px }
+  .editor-top .conflict button { font-size:12px; padding:5px 7px }
+  .editor-top .save-status { max-width:120px }
+}
