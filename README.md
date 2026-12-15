@@ -113,7 +113,21 @@ Run `npm audit` to review dependencies. Keep the scoped Effect override until Pr
 - [x] 6. TXT and Markdown import up to 1 MB
 - [x] 7. Autosave and conflict UI using the existing atomic version check
 - [x] 8. Broader automated testing and fixes
-- [ ] 9. Deployment and production verification
+- [x] 9. Deployment and production verification
 - [ ] 10. Documentation, walkthrough video and submission
 
 See [AI_WORKFLOW.md](AI_WORKFLOW.md) for decisions and verification history.
+
+## Public assessment demo
+
+[Open CollabDocs](https://collabdocs-assessment-ohtp.onrender.com) · [Database health](https://collabdocs-assessment-ohtp.onrender.com/api/health)
+
+Select Alex Morgan to open **Sample · Team meeting notes**. Anyone can choose any identity and modify demo documents. Use only non-sensitive content.
+
+### Release procedure
+
+The free Singapore Render service uses the private main branch with automatic deployment off. The validated render.yaml describes a fresh service. Build with Node 24.14.0 and `npm ci --include=dev && npm run build`. Express serves the compiled SPA and API on 0.0.0.0 using Render's PORT. Start with `npm start` and NODE_ENV=production.
+
+Before release, supply the separate Neon production branch's pooled DATABASE_URL and direct DATABASE_URL_UNPOOLED in a trusted migration session. Run `npm run db:migrate`, then `npm run db:seed` and verify the schema and demo identities. Keep migration credentials off Render. The live service loads the pooled DATABASE_URL from a Render secret file named .env through dotenv. For Blueprint provisioning, supply the equivalent secret as an environment variable. Never commit either value. Deploy the reviewed commit manually, check health and run the browser checks above.
+
+On December 15, 2026, the public Chrome write run passed at five viewport widths, including sharing, denied access after revocation and both imports. Two verification imports were removed. One sample and zero grants remained.
